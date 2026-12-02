@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2. 협업보드</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="a136e4e7-37d1-82be-a762-01f0ac81ef81" class="page sans"><header><h1 class="page-title" dir="auto">2. 협업보드</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>상태</th><td><span class="status-value"><div class="status-dot"></div>시작 전</span></td></tr></tbody></table></header><div class="page-body"><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-icon="💡" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="c886e4e7-37d1-8237-bcc7-818e7ecd893d" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="💡"></span></div><div style="width:100%"><ul id="3a16e4e7-37d1-8360-b16b-8140b990a697" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Google Apps Script로 학급용 패들렛 형태의 협업보드 웹앱을 만들어줘.</li></ul><p id="83f6e4e7-37d1-8276-9c1a-015adb1fe685" class="" dir="auto">Google 스프레드시트를 데이터베이스로 사용하고, Code.gs와 Index.html 두 파일로 구현해줘. 외부 라이브러리 없이 초보 교사도 복사해서 실행할 수 있도록 작성해줘.</p><h3 id="7196e4e7-37d1-835c-a69b-01499e0a9738" class="" dir="auto">1. 스프레드시트 자동 설정</h3><p id="79c6e4e7-37d1-839c-b58b-81567f6e4a3e" class="" dir="auto">setup() 함수를 최초 1회 실행하면 다음 3개 시트와 헤더를 자동 생성해줘.</p><ul id="71d6e4e7-37d1-83ee-9042-01ef5716475f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">시트명: 컬럼<ul id="8146e4e7-37d1-830b-b104-81348499f737" class="bulleted-list" dir="auto"><li style="list-style-type:circle">id / title / color / createdAt / createdBy</li></ul></li></ul><ul id="b836e4e7-37d1-83e6-bfb3-81f440055406" class="bulleted-list" dir="auto"><li style="list-style-type:disc">시트명: 카드<ul id="0056e4e7-37d1-83c5-8c25-81fbe091880e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">id / columnId / title / content / author / authorId / isAnonymous / createdAt</li></ul></li></ul><ul id="ad56e4e7-37d1-83c4-8f41-81313cf5db45" class="bulleted-list" dir="auto"><li style="list-style-type:disc">시트명: 댓글<ul id="2c86e4e7-37d1-82f9-a9be-8106267e5ee5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">id / cardId / content / author / authorId / createdAt</li></ul></li></ul><p id="6f86e4e7-37d1-822a-8d41-016e4b2475f7" class="" dir="auto">조건:</p><ul id="1bb6e4e7-37d1-83db-bbb2-8188b8c766b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">시트가 없으면 자동 생성하고, 비어 있으면 헤더를 입력한다.</li></ul><ul id="5556e4e7-37d1-83ab-809c-017cae5486b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">기존 시트와 데이터는 절대 삭제하거나 덮어쓰지 않는다.</li></ul><ul id="4c86e4e7-37d1-8248-9611-8158084eae06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">일부 헤더가 누락되었다면 기존 데이터를 유지하면서 누락된 헤더만 추가한다.</li></ul><ul id="daa6e4e7-37d1-83f5-91d7-81e40dc4fc5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">setup()을 여러 번 실행해도 중복 생성되지 않도록 한다.</li></ul><ul id="9b56e4e7-37d1-8296-a099-813de084ca0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">별도 시트 ID 없이 현재 연결된 스프레드시트를 사용한다.</li></ul><h3 id="39d6e4e7-37d1-8307-b4c0-81a0b7687e04" class="" dir="auto">2. 주요 기능</h3><p id="2e66e4e7-37d1-8225-bd89-01b38d8c7067" class="" dir="auto"><strong>간이 로그인</strong></p><ul id="aa36e4e7-37d1-8387-a921-0187d71cb0ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">최초 접속 시 학번과 이름 입력</li></ul><ul id="7156e4e7-37d1-82cc-a8d5-012d1c2d9442" class="bulleted-list" dir="auto"><li style="list-style-type:disc">localStorage에 저장하여 다음 접속 시 자동 로그인</li></ul><ul id="22d6e4e7-37d1-8244-a6e0-0152974245ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">로그아웃 시 저장된 정보 삭제</li></ul><p id="28f6e4e7-37d1-8211-920e-01eb29dfd144" class="" dir="auto"><strong>섹션</strong></p><ul id="4986e4e7-37d1-824c-9c90-014beedab8dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">섹션 조회 및 추가</li></ul><ul id="c886e4e7-37d1-8377-b8cf-010ead030f6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">섹션은 가로로 나열하고 스크롤 가능</li></ul><ul id="3546e4e7-37d1-83fa-ab56-015fa1768378" class="bulleted-list" dir="auto"><li style="list-style-type:disc">섹션 안에 카드를 세로로 표시</li></ul><p id="2596e4e7-37d1-83a1-b120-817f73739cbd" class="" dir="auto"><strong>카드</strong></p><ul id="d646e4e7-37d1-8207-88a8-81900d65a9f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">제목, 내용, 익명 작성 여부 입력</li></ul><ul id="ff06e4e7-37d1-8243-bcea-0139f4a97245" class="bulleted-list" dir="auto"><li style="list-style-type:disc">작성자와 작성일시 표시</li></ul><ul id="d046e4e7-37d1-831f-bcaf-81d2f438d18d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">익명 선택 시 화면에는 &#x27;익명&#x27;으로 표시하되 시트에는 실제 작성자 정보 저장</li></ul><p id="bec6e4e7-37d1-82ed-8271-818db2c2676c" class="" dir="auto"><strong>댓글</strong></p><ul id="d306e4e7-37d1-8241-b71b-015fcd71bee9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">카드별 댓글 작성 및 조회</li></ul><ul id="f866e4e7-37d1-83b1-a95c-81f27d693950" class="bulleted-list" dir="auto"><li style="list-style-type:disc">내용, 작성자, 작성일시 표시</li></ul><ul id="2e56e4e7-37d1-82e8-9845-814641341db7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">댓글 등록 후 해당 카드에 즉시 반영</li></ul><p id="7a26e4e7-37d1-82d3-8d57-81156526a894" class="" dir="auto">섹션, 카드, 댓글을 새로 등록하면 페이지 전체를 새로고침하지 않고 화면에 반영해줘. 파일 업로드 기능은 제외해줘.</p><h3 id="ceb6e4e7-37d1-837a-b3c9-813f09849bdc" class="" dir="auto">3. 화면 디자인</h3><ul id="5676e4e7-37d1-8374-ada3-01622705200e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">패들렛과 유사한 칸반보드 디자인</li></ul><ul id="0386e4e7-37d1-82ee-bbf4-0156ad139e9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">기본 다크모드, 초록색 포인트 색상</li></ul><ul id="b0e6e4e7-37d1-83d2-ba46-01e92af0812d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">상단 제목: &quot;우리 반의 교실&quot;</li></ul><ul id="4876e4e7-37d1-8316-b93d-815f75d008f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">상단 버튼: 섹션 추가 / 테마 변경 / 로그아웃</li></ul><ul id="5096e4e7-37d1-8348-9f82-8154f77d739c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">다크모드 ↔ 화이트모드 전환 가능</li></ul><ul id="f3e6e4e7-37d1-8351-92bf-81fca17272cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">선택한 테마는 localStorage에 저장</li></ul><ul id="4256e4e7-37d1-82e9-9502-81907e88e7a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PC와 모바일 모두 사용하기 편한 반응형 디자인</li></ul><ul id="edb6e4e7-37d1-821c-84e5-81b3783698fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">심플한 카드와 댓글 입력창</li></ul><h3 id="d936e4e7-37d1-8296-86b4-8142b31ae931" class="" dir="auto">4. 데이터 처리 및 안정성</h3><ul id="05d6e4e7-37d1-8399-b191-8133cae4c402" class="bulleted-list" dir="auto"><li style="list-style-type:disc">google.script.run 방식으로 서버 함수 호출</li></ul><ul id="a926e4e7-37d1-82c2-8da5-01e244886e99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">서버 함수: getBoardData(), addColumn(), addCard(), addComment()</li></ul><ul id="7176e4e7-37d1-8282-9db2-81e056062d5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ID 생성은 Utilities.getUuid() 사용</li></ul><ul id="6ab6e4e7-37d1-8363-984d-818048e0ac93" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ID 비교 시 String()으로 변환</li></ul><ul id="6146e4e7-37d1-8358-8d76-811a8398fc63" class="bulleted-list" dir="auto"><li style="list-style-type:disc">데이터 추가 시 LockService 사용</li></ul><ul id="3286e4e7-37d1-8291-8a73-01ccdfeb9d5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">저장 직후 SpreadsheetApp.flush() 실행</li></ul><ul id="2986e4e7-37d1-829a-9582-01540b6a56cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">날짜는 서버에서 한국 시간 기준 문자열로 반환</li></ul><ul id="fe56e4e7-37d1-8304-b184-012d17e1ec8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">빈 입력값 저장 방지</li></ul><ul id="c316e4e7-37d1-823c-b773-81830297b015" class="bulleted-list" dir="auto"><li style="list-style-type:disc">사용자 입력값은 HTML 이스케이프 처리하여 XSS 방지</li></ul><ul id="92a6e4e7-37d1-8248-b8a5-8178caac39ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">수식으로 해석될 수 있는 입력값의 시트 저장 시 수식 실행 방지</li></ul><ul id="f136e4e7-37d1-838d-81f2-01164b5c9591" class="bulleted-list" dir="auto"><li style="list-style-type:disc">오류 발생 시 사용자에게 이해하기 쉬운 메시지 표시</li></ul><ul id="9286e4e7-37d1-824a-ac51-01df9473089f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">기존 데이터 수정·삭제 금지, 신규 데이터는 행 추가로 저장</li></ul><ul id="9056e4e7-37d1-82cf-9776-8118a8dac4ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">열 번호를 고정하지 말고 1행 헤더 이름으로 필요한 열을 찾아 처리</li></ul><h3 id="ebf6e4e7-37d1-82a6-95d7-81e244316baa" class="" dir="auto">5. 코드 주석 작성</h3><p id="8956e4e7-37d1-8260-9bb7-018baadaab5c" class="" dir="auto">연수생들이 코드를 이해할 수 있도록 기능별 번호와 설명을 주석으로 작성해줘.</p><p id="7ab6e4e7-37d1-834f-bc9b-81e5a2aafff8" class="" dir="auto">예시:</p><p id="ee46e4e7-37d1-82e2-a93c-8195b1ccd740" class="" dir="auto">// 1. 스프레드시트 자동 설정</p><p id="7a96e4e7-37d1-83d2-9cde-01d540af5fb3" class="" dir="auto">// 2. 시트 및 헤더 생성</p><p id="51b6e4e7-37d1-83b5-b518-012fa1b17edb" class="" dir="auto">// 3. 전체 게시판 데이터 조회</p><p id="e9d6e4e7-37d1-82c2-9a27-016f9adfcb5c" class="" dir="auto">// 4. 새로운 섹션 저장</p><p id="2656e4e7-37d1-83e8-b27b-0141e484fa2f" class="" dir="auto">// 5. 새로운 카드 저장</p><p id="7376e4e7-37d1-82e7-b86e-816a89944874" class="" dir="auto">// 6. 댓글 저장</p><p id="1d06e4e7-37d1-8347-bcbb-81c46ecd96c4" class="" dir="auto">HTML에도 로그인 화면, 게시판 화면, 카드 및 댓글 처리 등 주요 부분에 설명 주석을 작성해줘.</p><h3 id="dfd6e4e7-37d1-8227-915e-0132de6b7db6" class="" dir="auto">6. 출력 형식</h3><p id="0cb6e4e7-37d1-8221-b823-015b56a6c63b" class="" dir="auto">① Code.gs 전체 코드</p><p id="7ca6e4e7-37d1-82d6-9f64-81aa68b75cae" class="" dir="auto">② Index.html 전체 코드</p><p id="9516e4e7-37d1-8238-8a91-81c289ff1b62" class="" dir="auto">③ 최초 사용 방법: setup 실행 → 권한 허용 → 웹앱 배포</p><p id="4066e4e7-37d1-8366-ba2a-812510c6ce33" class="" dir="auto">코드를 생략하지 말고 그대로 복사하여 실행 가능한 완성본으로 제공해줘.</p><p id="d856e4e7-37d1-838a-a046-81c49aa4bece" class="" dir="auto">Code.gs와 Index.html의 함수명, 시트명, 헤더명이 정확히 일치하는지 검토하고, 설명은 최소화해줘.</p></div></aside><p id="4936e4e7-37d1-83cc-9eb5-01f2d8a7137a" class="" dir="auto">
+</p><details id="d4b6e4e7-37d1-824f-ad83-01a9831bbed2" open="" class="toggle" dir="auto"><summary>결과물예시</summary><div class="indented"><p id="d4f6e4e7-37d1-8339-9a80-0199fde727ad" class="" dir="auto"><a href="https://script.google.com/macros/s/AKfycbyZOw8qtIRauDEFlnHDvWh6lNkcGHfyj8Hw-J5asmLnwvF7cJb1OPm4ypf4nZXqKMNR/exec">https://script.google.com/macros/s/AKfycbyZOw8qtIRauDEFlnHDvWh6lNkcGHfyj8Hw-J5asmLnwvF7cJb1OPm4ypf4nZXqKMNR/exec</a></p></div></details><p id="61a6e4e7-37d1-827e-8e1a-01e57facc2c6" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

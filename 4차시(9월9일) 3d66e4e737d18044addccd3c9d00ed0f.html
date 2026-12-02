@@ -1,0 +1,2145 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>4차시(9월9일)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3d66e4e7-37d1-8044-addc-cd3c9d00ed0f" class="page sans"><header><h1 class="page-title" dir="auto">4차시(9월9일)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="3d66e4e7-37d1-807b-a769-ffdfaf8f4f28" class="" dir="auto">API 서로 정보를 주고 받을 수 있<br/></p><p id="3d66e4e7-37d1-80ba-a0a8-cab025ba4133" class="" dir="auto">서버에서 요청을 많이 할 때 요금 부과</p><p id="3d66e4e7-37d1-8013-8882-c8050ca5f68a" class="" dir="auto">API키를 줌→ 과금이 이루어짐</p><p id="3d66e4e7-37d1-8040-a617-d085b4495c85" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-8073-9d48-fefdf5b08962" class="" dir="auto">파싱<br/>내가 필요한 정보를 빼서 읽는것</p><p id="3d66e4e7-37d1-807b-a554-da933809aa4c" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-8084-a368-cb1da0ac0c7b" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-8096-94f4-c287d162768f" class="" dir="auto"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=T10&amp;SD_SCHUL_CODE=9290083&amp;MLSV_YMD=202202">https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=T10&amp;SD_SCHUL_CODE=9290083&amp;MLSV_YMD=202202</a> </p><p id="3d66e4e7-37d1-80d2-9b42-ee684f41199a" class="" dir="auto">등호 뒤 : 인자<br/>우리가 바꿀 수 있음<br/>T10:시도 교육청 코드<br/>9290083:행정표준코<br/>202202:날<br/></p><p id="3d66e4e7-37d1-8007-8037-eb8d5b67349e" class="" dir="auto"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530143&amp;MLSV_YMD=20260909">https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530143&amp;MLSV_YMD=20260909</a><br/>위 APIURL을 참고해서 경안 고등학교 급식 정보 웹 앱을 만들어 주세요<br/>별도 API key는 필요 없고 위 URL만 참고 하면 됩니다<br/>이용자가 원하는 날을 지정하면 급식이 해당 날짜로 나오게 해주세요<br/>XML 파싱 해주세요<br/>html, css, js 하나로 만들어 주세요</p><p id="3d66e4e7-37d1-8054-8120-e1e33429e4fb" class="" dir="auto">&lt;!DOCTYPE html&gt;<br/>&lt;html lang=&quot;ko&quot;&gt;<br/>&lt;head&gt;<br/>&lt;meta charset=&quot;UTF-8&quot;&gt;</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="3d66e4e7-37d1-805d-867d-e244ee95a2b8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;!-- 모바일 화면 대응 --&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;title&gt;경안고등학교 급식정보&lt;/title&gt;
+
+&lt;style&gt;
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family:
+            -apple-system,
+            BlinkMacSystemFont,
+            &quot;Segoe UI&quot;,
+            &quot;Noto Sans KR&quot;,
+            sans-serif;
+
+        background:
+            linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #ecfeff 100%);
+
+        color: #172033;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: min(100% - 32px, 760px);
+        margin: 0 auto;
+        padding: 40px 0 60px;
+    }
+
+    /* 헤더 */
+    .header {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .school-icon {
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 16px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: white;
+
+        border-radius: 20px;
+
+        font-size: 32px;
+
+        box-shadow:
+            0 12px 30px rgba(79, 70, 229, 0.25);
+    }
+
+    .header h1 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .header p {
+        margin: 9px 0 0;
+        color: #64748b;
+        font-size: 15px;
+    }
+
+    /* 날짜 선택 영역 */
+    .date-panel {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-radius: 22px;
+        padding: 20px;
+
+        box-shadow:
+            0 10px 30px rgba(15, 23, 42, 0.06);
+
+        backdrop-filter: blur(10px);
+    }
+
+    .date-input-row {
+        display: flex;
+        gap: 10px;
+    }
+
+    input[type=&quot;date&quot;] {
+        flex: 1;
+
+        min-width: 0;
+
+        height: 50px;
+        padding: 0 15px;
+
+        border: 1px solid #dbe1ea;
+        border-radius: 13px;
+
+        background: white;
+
+        color: #172033;
+        font-size: 16px;
+
+        outline: none;
+    }
+
+    input[type=&quot;date&quot;]:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    .search-btn {
+        height: 50px;
+        padding: 0 22px;
+
+        border: 0;
+        border-radius: 13px;
+
+        background: #4f46e5;
+        color: white;
+
+        font-size: 15px;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition: 0.2s;
+    }
+
+    .search-btn:hover {
+        background: #4338ca;
+        transform: translateY(-1px);
+    }
+
+    .quick-buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .quick-btn {
+        flex: 1;
+
+        height: 40px;
+
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+
+        background: #f8fafc;
+        color: #475569;
+
+        cursor: pointer;
+
+        font-size: 14px;
+        font-weight: 600;
+
+        transition: 0.2s;
+    }
+
+    .quick-btn:hover {
+        background: #eef2ff;
+        border-color: #c7d2fe;
+        color: #4338ca;
+    }
+
+    /* 선택 날짜 */
+    .selected-date {
+        margin: 28px 0 14px;
+        text-align: center;
+    }
+
+    .selected-date .date {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    .selected-date .day {
+        margin-left: 6px;
+        color: #6366f1;
+    }
+
+    /* 상태 */
+    .status {
+        display: none;
+
+        margin: 16px 0;
+        padding: 14px;
+
+        border-radius: 12px;
+
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .status.loading {
+        display: block;
+        background: #eef2ff;
+        color: #4338ca;
+    }
+
+    .status.error {
+        display: block;
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .status.empty {
+        display: block;
+        background: #f8fafc;
+        color: #64748b;
+    }
+
+    /* 로딩 */
+    .loading-spinner {
+        display: inline-block;
+
+        width: 17px;
+        height: 17px;
+
+        margin-right: 7px;
+
+        vertical-align: -4px;
+
+        border: 2px solid #c7d2fe;
+        border-top-color: #4f46e5;
+
+        border-radius: 50%;
+
+        animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* 급식 카드 */
+    #mealContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .meal-card {
+        background: white;
+
+        border-radius: 20px;
+
+        padding: 22px;
+
+        border: 1px solid #e8ecf2;
+
+        box-shadow:
+            0 8px 25px rgba(15, 23, 42, 0.06);
+
+        animation: fadeUp 0.35s ease both;
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .meal-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        margin-bottom: 18px;
+    }
+
+    .meal-title-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .meal-icon {
+        width: 42px;
+        height: 42px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 12px;
+
+        background: #eef2ff;
+
+        font-size: 22px;
+    }
+
+    .meal-name {
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .calorie {
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* 메뉴 */
+    .menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .menu-item {
+        padding: 11px 13px;
+
+        border-radius: 11px;
+
+        background: #f8fafc;
+
+        color: #334155;
+
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .allergy {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-left: 4px;
+    }
+
+    /* 원산지 */
+    .origin {
+        margin-top: 17px;
+        padding-top: 15px;
+
+        border-top: 1px solid #eef2f7;
+    }
+
+    .origin summary {
+        cursor: pointer;
+
+        color: #64748b;
+
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .origin-content {
+        margin-top: 10px;
+
+        color: #94a3b8;
+
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    /* 하단 */
+    .footer {
+        margin-top: 30px;
+
+        text-align: center;
+
+        color: #94a3b8;
+
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .footer strong {
+        color: #64748b;
+    }
+
+    /* 모바일 */
+    @media (max-width: 520px) {
+        .container {
+            width: min(100% - 20px, 760px);
+            padding-top: 25px;
+        }
+
+        .header h1 {
+            font-size: 25px;
+        }
+
+        .date-panel {
+            padding: 15px;
+            border-radius: 18px;
+        }
+
+        .date-input-row {
+            flex-direction: column;
+        }
+
+        .search-btn {
+            width: 100%;
+        }
+
+        .meal-card {
+            padding: 18px;
+            border-radius: 17px;
+        }
+
+        .meal-title {
+            align-items: flex-start;
+        }
+
+        .calorie {
+            font-size: 12px;
+        }
+    }
+&lt;/style&gt;</code></pre><p id="3d66e4e7-37d1-80ae-b33b-c6cb1e3cd2bc" class="" dir="auto">&lt;/head&gt;</p><p id="3d66e4e7-37d1-8025-944e-c2e36726d810" class="" dir="auto">&lt;body&gt;</p><p id="3d66e4e7-37d1-80be-922d-daafd70d613e" class="" dir="auto">&lt;div class=&quot;container&quot;&gt;</p><pre id="3d66e4e7-37d1-803e-907e-c9e5be07ca0f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;!-- 헤더 --&gt;
+&lt;header class=&quot;header&quot;&gt;
+    &lt;div class=&quot;school-icon&quot;&gt;🍚&lt;/div&gt;
+
+    &lt;h1&gt;경안고등학교 급식정보&lt;/h1&gt;
+
+    &lt;p&gt;원하는 날짜를 선택하면 급식 메뉴를 확인할 수 있습니다.&lt;/p&gt;
+&lt;/header&gt;
+
+
+&lt;!-- 날짜 선택 --&gt;
+&lt;section class=&quot;date-panel&quot;&gt;
+
+    &lt;div class=&quot;date-input-row&quot;&gt;
+
+        &lt;input
+            type=&quot;date&quot;
+            id=&quot;dateInput&quot;
+            aria-label=&quot;급식 날짜 선택&quot;
+        &gt;
+
+        &lt;button
+            class=&quot;search-btn&quot;
+            id=&quot;searchBtn&quot;
+            type=&quot;button&quot;
+        &gt;
+            급식 조회
+        &lt;/button&gt;
+
+    &lt;/div&gt;
+
+    &lt;div class=&quot;quick-buttons&quot;&gt;
+
+        &lt;button
+            class=&quot;quick-btn&quot;
+            id=&quot;yesterdayBtn&quot;
+            type=&quot;button&quot;
+        &gt;
+            어제
+        &lt;/button&gt;
+
+        &lt;button
+            class=&quot;quick-btn&quot;
+            id=&quot;todayBtn&quot;
+            type=&quot;button&quot;
+        &gt;
+            오늘
+        &lt;/button&gt;
+
+        &lt;button
+            class=&quot;quick-btn&quot;
+            id=&quot;tomorrowBtn&quot;
+            type=&quot;button&quot;
+        &gt;
+            내일
+        &lt;/button&gt;
+
+    &lt;/div&gt;
+
+&lt;/section&gt;
+
+
+&lt;!-- 선택된 날짜 --&gt;
+&lt;div class=&quot;selected-date&quot;&gt;
+    &lt;span class=&quot;date&quot; id=&quot;selectedDateText&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;day&quot; id=&quot;selectedDayText&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+
+&lt;!-- 상태 메시지 --&gt;
+&lt;div class=&quot;status&quot; id=&quot;status&quot;&gt;&lt;/div&gt;
+
+
+&lt;!-- 급식 결과 --&gt;
+&lt;main id=&quot;mealContainer&quot;&gt;&lt;/main&gt;
+
+
+&lt;!-- 하단 --&gt;
+&lt;footer class=&quot;footer&quot;&gt;
+    &lt;strong&gt;경안고등학교&lt;/strong&gt;&lt;br&gt;
+    NEIS 교육정보 개방포털 급식식단정보 API를 이용합니다.
+&lt;/footer&gt;</code></pre><p id="3d66e4e7-37d1-8046-85b6-e0e36f57471f" class="" dir="auto">&lt;/div&gt;</p><p id="3d66e4e7-37d1-80ad-91b2-c6547a623fd1" class="" dir="auto">&lt;script&gt;<br/>/*<br/>* ============================================<br/>* 경안고등학교 설정<br/>* ============================================<br/>*/</p><pre id="3d66e4e7-37d1-80f7-a0fb-cbea9baf4c63" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">const SCHOOL_NAME = &quot;경안고등학교&quot;;
+
+// 경기도교육청
+const OFFICE_CODE = &quot;J10&quot;;
+
+// 경안고등학교 표준학교코드
+const SCHOOL_CODE = &quot;7530143&quot;;
+
+
+/*
+ * ============================================
+ * NEIS API
+ * ============================================
+ *
+ * 사용자가 제공한 API를 기반으로 합니다.
+ *
+ * Type=xml을 명시하여 XML 응답을 받습니다.
+ *
+ * API Key는 사용하지 않습니다.
+ */
+
+const API_URL =
+    &quot;&lt;https://open.neis.go.kr/hub/mealServiceDietInfo&gt;&quot;;
+
+
+/*
+ * ============================================
+ * DOM
+ * ============================================
+ */
+
+const dateInput =
+    document.getElementById(&quot;dateInput&quot;);
+
+const searchBtn =
+    document.getElementById(&quot;searchBtn&quot;);
+
+const yesterdayBtn =
+    document.getElementById(&quot;yesterdayBtn&quot;);
+
+const todayBtn =
+    document.getElementById(&quot;todayBtn&quot;);
+
+const tomorrowBtn =
+    document.getElementById(&quot;tomorrowBtn&quot;);
+
+const selectedDateText =
+    document.getElementById(&quot;selectedDateText&quot;);
+
+const selectedDayText =
+    document.getElementById(&quot;selectedDayText&quot;);
+
+const status =
+    document.getElementById(&quot;status&quot;);
+
+const mealContainer =
+    document.getElementById(&quot;mealContainer&quot;);
+
+
+/*
+ * ============================================
+ * 날짜 처리
+ * ============================================
+ */
+
+function pad(number) {
+    return String(number).padStart(2, &quot;0&quot;);
+}
+
+
+function dateToInputValue(date) {
+    const year = date.getFullYear();
+    const month = pad(date.getMonth() + 1);
+    const day = pad(date.getDate());
+
+    return `${year}-${month}-${day}`;
+}
+
+
+function inputValueToNeisDate(value) {
+    // YYYY-MM-DD
+    // ↓
+    // YYYYMMDD
+
+    return value.replaceAll(&quot;-&quot;, &quot;&quot;);
+}
+
+
+function getDateAfterDays(days) {
+    const date = new Date();
+
+    date.setDate(date.getDate() + days);
+
+    return dateToInputValue(date);
+}
+
+
+function getKoreanDay(value) {
+    const date = new Date(value + &quot;T00:00:00&quot;);
+
+    const days = [
+        &quot;일요일&quot;,
+        &quot;월요일&quot;,
+        &quot;화요일&quot;,
+        &quot;수요일&quot;,
+        &quot;목요일&quot;,
+        &quot;금요일&quot;,
+        &quot;토요일&quot;
+    ];
+
+    return days[date.getDay()];
+}
+
+
+function formatKoreanDate(value) {
+    const date = new Date(value + &quot;T00:00:00&quot;);
+
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+
+    return `${year}년 ${month}월 ${day}일`;
+}
+
+
+/*
+ * ============================================
+ * 화면 날짜 업데이트
+ * ============================================
+ */
+
+function updateDateText() {
+
+    const value = dateInput.value;
+
+    if (!value) {
+        selectedDateText.textContent = &quot;&quot;;
+        selectedDayText.textContent = &quot;&quot;;
+        return;
+    }
+
+    selectedDateText.textContent =
+        formatKoreanDate(value);
+
+    selectedDayText.textContent =
+        getKoreanDay(value);
+}
+
+
+/*
+ * ============================================
+ * 상태 메시지
+ * ============================================
+ */
+
+function showLoading() {
+
+    status.className = &quot;status loading&quot;;
+
+    status.innerHTML = `
+        &lt;span class=&quot;loading-spinner&quot;&gt;&lt;/span&gt;
+        급식 정보를 불러오는 중입니다...
+    `;
+}
+
+
+function showError(message) {
+
+    status.className = &quot;status error&quot;;
+
+    status.textContent = message;
+}
+
+
+function showEmpty(message) {
+
+    status.className = &quot;status empty&quot;;
+
+    status.textContent = message;
+}
+
+
+function hideStatus() {
+
+    status.className = &quot;status&quot;;
+
+    status.textContent = &quot;&quot;;
+}
+
+
+/*
+ * ============================================
+ * XML에서 태그 내용 가져오기
+ * ============================================
+ */
+
+function getXmlValue(element, tagName) {
+
+    const node =
+        element.getElementsByTagName(tagName)[0];
+
+    if (!node) {
+        return &quot;&quot;;
+    }
+
+    return node.textContent.trim();
+}
+
+
+/*
+ * ============================================
+ * 메뉴 이름 정리
+ * ============================================
+ *
+ * 예:
+ *
+ * 김치찌개5.6.9.
+ *
+ * ↓
+ *
+ * 김치찌개
+ * 알레르기 5, 6, 9
+ *
+ * ============================================
+ */
+
+function parseMenu(menuText) {
+
+    /*
+     * NEIS 데이터는 보통
+     *
+     * 메뉴&lt;br/&gt;
+     * 메뉴&lt;br/&gt;
+     * 메뉴
+     *
+     * 형식입니다.
+     */
+
+    const rawMenus = menuText
+        .replaceAll(&quot;&lt;br/&gt;&quot;, &quot;\n&quot;)
+        .replaceAll(&quot;&lt;br /&gt;&quot;, &quot;\n&quot;)
+        .replaceAll(&quot;&lt;BR/&gt;&quot;, &quot;\n&quot;)
+        .split(&quot;\n&quot;)
+        .map(item =&gt; item.trim())
+        .filter(Boolean);
+
+
+    return rawMenus.map(raw =&gt; {
+
+        /*
+         * 메뉴 이름 뒤에 붙은 알레르기 번호 추출
+         *
+         * 예:
+         * 볶음밥1.2.5.6.
+         *
+         * ↓
+         * 메뉴 = 볶음밥
+         * 알레르기 = 1,2,5,6
+         */
+
+        const allergyMatch =
+            raw.match(/([0-9]+(?:\.[0-9]+)*\.)$/);
+
+
+        let menuName = raw;
+        let allergy = &quot;&quot;;
+
+
+        if (allergyMatch) {
+
+            const allergyText =
+                allergyMatch[1];
+
+            allergy =
+                allergyText
+                    .split(&quot;.&quot;)
+                    .filter(Boolean)
+                    .join(&quot;, &quot;);
+
+            menuName =
+                raw
+                    .slice(
+                        0,
+                        raw.length - allergyText.length
+                    )
+                    .trim();
+        }
+
+
+        return {
+            name: menuName,
+            allergy: allergy
+        };
+    });
+}
+
+
+/*
+ * ============================================
+ * 급식 아이콘
+ * ============================================
+ */
+
+function getMealIcon(mealName) {
+
+    if (mealName.includes(&quot;조식&quot;)) {
+        return &quot;🌅&quot;;
+    }
+
+    if (mealName.includes(&quot;중식&quot;)) {
+        return &quot;🍚&quot;;
+    }
+
+    if (mealName.includes(&quot;석식&quot;)) {
+        return &quot;🌙&quot;;
+    }
+
+    return &quot;🍴&quot;;
+}
+
+
+/*
+ * ============================================
+ * 급식 카드 생성
+ * ============================================
+ */
+
+function createMealCard(meal) {
+
+    const mealName =
+        getXmlValue(meal, &quot;MMEAL_SC_NM&quot;);
+
+    const menuText =
+        getXmlValue(meal, &quot;DDISH_NM&quot;);
+
+    const calorie =
+        getXmlValue(meal, &quot;CAL_INFO&quot;);
+
+    const origin =
+        getXmlValue(meal, &quot;ORPLC_INFO&quot;);
+
+
+    const menus =
+        parseMenu(menuText);
+
+
+    const card =
+        document.createElement(&quot;article&quot;);
+
+    card.className = &quot;meal-card&quot;;
+
+
+    /*
+     * 메뉴 HTML
+     */
+
+    let menuHtml = &quot;&quot;;
+
+    if (menus.length === 0) {
+
+        menuHtml = `
+            &lt;div class=&quot;menu-item&quot;&gt;
+                등록된 메뉴가 없습니다.
+            &lt;/div&gt;
+        `;
+
+    } else {
+
+        menuHtml =
+            menus.map(menu =&gt; {
+
+                const allergyHtml =
+                    menu.allergy
+                        ? `&lt;span class=&quot;allergy&quot;&gt;
+                            알레르기 ${escapeHtml(menu.allergy)}
+                           &lt;/span&gt;`
+                        : &quot;&quot;;
+
+                return `
+                    &lt;div class=&quot;menu-item&quot;&gt;
+                        ${escapeHtml(menu.name)}
+                        ${allergyHtml}
+                    &lt;/div&gt;
+                `;
+
+            }).join(&quot;&quot;);
+    }
+
+
+    /*
+     * 원산지 정보
+     */
+
+    let originHtml = &quot;&quot;;
+
+    if (origin) {
+
+        const originText =
+            origin
+                .replaceAll(&quot;&lt;br/&gt;&quot;, &quot;\n&quot;)
+                .replaceAll(&quot;&lt;br /&gt;&quot;, &quot;\n&quot;)
+                .replaceAll(&quot;&lt;BR/&gt;&quot;, &quot;\n&quot;)
+                .split(&quot;\n&quot;)
+                .filter(Boolean)
+                .join(&quot; · &quot;);
+
+        originHtml = `
+            &lt;details class=&quot;origin&quot;&gt;
+                &lt;summary&gt;원산지 정보&lt;/summary&gt;
+
+                &lt;div class=&quot;origin-content&quot;&gt;
+                    ${escapeHtml(originText)}
+                &lt;/div&gt;
+            &lt;/details&gt;
+        `;
+    }
+
+
+    /*
+     * 카드 출력
+     */
+
+    card.innerHTML = `
+
+        &lt;div class=&quot;meal-title&quot;&gt;
+
+            &lt;div class=&quot;meal-title-left&quot;&gt;
+
+                &lt;div class=&quot;meal-icon&quot;&gt;
+                    ${getMealIcon(mealName)}
+                &lt;/div&gt;
+
+                &lt;div class=&quot;meal-name&quot;&gt;
+                    ${escapeHtml(mealName || &quot;급식&quot;)}
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+            ${
+                calorie
+                    ? `&lt;div class=&quot;calorie&quot;&gt;
+                        ${escapeHtml(calorie)}
+                       &lt;/div&gt;`
+                    : &quot;&quot;
+            }
+
+        &lt;/div&gt;
+
+
+        &lt;div class=&quot;menu-list&quot;&gt;
+            ${menuHtml}
+        &lt;/div&gt;
+
+        ${originHtml}
+
+    `;
+
+
+    return card;
+}
+
+
+/*
+ * ============================================
+ * HTML escape
+ * ============================================
+ *
+ * API에서 받은 값을 HTML에 넣기 전에
+ * 안전하게 처리합니다.
+ */
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replaceAll(&quot;&amp;&quot;, &quot;&amp;amp;&quot;)
+        .replaceAll(&quot;&lt;&quot;, &quot;&amp;lt;&quot;)
+        .replaceAll(&quot;&gt;&quot;, &quot;&amp;gt;&quot;)
+        .replaceAll(&#x27;&quot;&#x27;, &quot;&amp;quot;&quot;)
+        .replaceAll(&quot;&#x27;&quot;, &quot;&amp;#039;&quot;);
+}
+
+
+/*
+ * ============================================
+ * XML 에러 확인
+ * ============================================
+ */
+
+function getApiError(xml) {
+
+    const result =
+        xml.getElementsByTagName(&quot;RESULT&quot;)[0];
+
+    if (!result) {
+        return null;
+    }
+
+    const code =
+        getXmlValue(result, &quot;CODE&quot;);
+
+    const message =
+        getXmlValue(result, &quot;MESSAGE&quot;);
+
+    if (code &amp;&amp; code !== &quot;INFO-000&quot;) {
+
+        return `${code}: ${message}`;
+    }
+
+    return null;
+}
+
+
+/*
+ * ============================================
+ * 급식 조회
+ * ============================================
+ */
+
+async function fetchMeal(dateValue) {
+
+    if (!dateValue) {
+        showError(&quot;조회할 날짜를 선택해주세요.&quot;);
+        return;
+    }
+
+
+    mealContainer.innerHTML = &quot;&quot;;
+
+    showLoading();
+
+
+    const neisDate =
+        inputValueToNeisDate(dateValue);
+
+
+    /*
+     * API URL 생성
+     *
+     * 사용자가 제공한 URL:
+     *
+     * &lt;https://open.neis.go.kr/hub/mealServiceDietInfo&gt;
+     * ?ATPT_OFCDC_SC_CODE=J10
+     * &amp;SD_SCHUL_CODE=7530143
+     * &amp;MLSV_YMD=20260909
+     *
+     * 여기에 XML 응답을 명시하기 위해
+     * Type=xml을 추가합니다.
+     */
+
+    const url =
+        `${API_URL}` +
+        `?Type=xml` +
+        `&amp;pIndex=1` +
+        `&amp;pSize=100` +
+        `&amp;ATPT_OFCDC_SC_CODE=${OFFICE_CODE}` +
+        `&amp;SD_SCHUL_CODE=${SCHOOL_CODE}` +
+        `&amp;MLSV_YMD=${neisDate}`;
+
+
+    try {
+
+        const response =
+            await fetch(url, {
+                method: &quot;GET&quot;,
+                cache: &quot;no-store&quot;
+            });
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                `HTTP 오류 ${response.status}`
+            );
+        }
+
+
+        /*
+         * XML 원문 가져오기
+         */
+
+        const xmlText =
+            await response.text();
+
+
+        /*
+         * XML 파싱
+         *
+         * 핵심:
+         *
+         * new DOMParser()
+         * .parseFromString(xmlText, &quot;text/xml&quot;)
+         */
+
+        const parser =
+            new DOMParser();
+
+        const xml =
+            parser.parseFromString(
+                xmlText,
+                &quot;text/xml&quot;
+            );
+
+
+        /*
+         * XML 파싱 오류 확인
+         */
+
+        const parserError =
+            xml.getElementsByTagName(
+                &quot;parsererror&quot;
+            );
+
+        if (parserError.length &gt; 0) {
+
+            throw new Error(
+                &quot;XML 데이터를 정상적으로 읽을 수 없습니다.&quot;
+            );
+        }
+
+
+        /*
+         * NEIS API 오류 확인
+         */
+
+        const apiError =
+            getApiError(xml);
+
+        if (apiError) {
+
+            showEmpty(apiError);
+
+            return;
+        }
+
+
+        /*
+         * 급식 row 가져오기
+         */
+
+        const rows =
+            Array.from(
+                xml.getElementsByTagName(&quot;row&quot;)
+            );
+
+
+        /*
+         * 해당 날짜 급식이 없는 경우
+         */
+
+        if (rows.length === 0) {
+
+            showEmpty(
+                `${formatKoreanDate(dateValue)}에는 등록된 급식 정보가 없습니다.`
+            );
+
+            return;
+        }
+
+
+        /*
+         * 날짜 표시
+         */
+
+        hideStatus();
+
+
+        /*
+         * 급식 카드 생성
+         */
+
+        rows.forEach((row, index) =&gt; {
+
+            const card =
+                createMealCard(row);
+
+            card.style.animationDelay =
+                `${index * 0.06}s`;
+
+            mealContainer.appendChild(card);
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            &quot;급식 조회 오류:&quot;,
+            error
+        );
+
+
+        showError(
+            &quot;급식 정보를 불러오지 못했습니다.\n&quot; +
+            &quot;잠시 후 다시 시도해주세요.&quot;
+        );
+    }
+}
+
+
+/*
+ * ============================================
+ * 조회 버튼
+ * ============================================
+ */
+
+function searchMeal() {
+
+    const date =
+        dateInput.value;
+
+    updateDateText();
+
+    fetchMeal(date);
+}
+
+
+/*
+ * ============================================
+ * 날짜 변경 버튼
+ * ============================================
+ */
+
+function setDateAndSearch(date) {
+
+    dateInput.value = date;
+
+    updateDateText();
+
+    fetchMeal(date);
+}
+
+
+/*
+ * ============================================
+ * 이벤트
+ * ============================================
+ */
+
+searchBtn.addEventListener(
+    &quot;click&quot;,
+    searchMeal
+);
+
+
+dateInput.addEventListener(
+    &quot;change&quot;,
+    () =&gt; {
+        updateDateText();
+    }
+);
+
+
+/*
+ * 엔터키로 조회
+ */
+
+dateInput.addEventListener(
+    &quot;keydown&quot;,
+    event =&gt; {
+
+        if (event.key === &quot;Enter&quot;) {
+            searchMeal();
+        }
+
+    }
+);
+
+
+yesterdayBtn.addEventListener(
+    &quot;click&quot;,
+    () =&gt; {
+        setDateAndSearch(
+            getDateAfterDays(-1)
+        );
+    }
+);
+
+
+todayBtn.addEventListener(
+    &quot;click&quot;,
+    () =&gt; {
+        setDateAndSearch(
+            getDateAfterDays(0)
+        );
+    }
+);
+
+
+tomorrowBtn.addEventListener(
+    &quot;click&quot;,
+    () =&gt; {
+        setDateAndSearch(
+            getDateAfterDays(1)
+        );
+    }
+);
+
+
+/*
+ * ============================================
+ * 최초 실행
+ * ============================================
+ */
+
+const today =
+    dateToInputValue(new Date());
+
+
+dateInput.value =
+    today;
+
+
+updateDateText();
+
+
+/*
+ * 페이지를 열면 오늘 급식을 자동 조회합니다.
+ */
+
+fetchMeal(today);</code></pre><p id="3d66e4e7-37d1-8069-a316-f05af0eb1d8e" class="" dir="auto">&lt;/script&gt;</p><p id="3d66e4e7-37d1-808f-813a-c88ee6c872e5" class="" dir="auto">&lt;/body&gt;<br/>&lt;/html&gt;</p><p id="3d66e4e7-37d1-8033-b0fe-ecd67484e888" class="" dir="auto">위는 경안고 급식정보 사이트 이다</p><figure id="3d66e4e7-37d1-8094-85ec-d8ddbdabb02d" class="image" data-notion-image="image%2025.png" dir="ltr"><a href="image%2025.png"><img style="width:703.984375px" src="image%2025.png"/></a></figure><p id="3d66e4e7-37d1-8025-b95f-e9af8d2b7135" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-805f-92d1-f7e70e351060" class="" dir="auto"><strong>알레르기·영양정보 중심의 개인화 기능——1</strong></p><p id="3d66e4e7-37d1-80db-b170-d09cd8bff569" class="" dir="auto"><strong>일주일 급식표——2</strong></p><p id="3d66e4e7-37d1-80c3-bbf8-dc3052006102" class="" dir="auto"><strong>급식 메뉴 좋아요/투표 기능—————3</strong></p><p id="3d66e4e7-37d1-8052-91ff-fa5ac67f5db8" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-8071-baba-c2a562b48828" class="" dir="auto">1<br/>장점: 알레르기가 있거나 영양을 따져 보고 싶은 친구들이 더 편리하게 정보를 알 수 있음<br/>단점: 건강과 관련된 정보이므로 잘못된 표시가 없도록 주의해야 함<br/>흥미로운 점: 지금까지 학교 다니면서 다 일일이 찾아 봤었기에 편리 할 듯<br/>+ 개인들의 알레르기 정보를 총합해서 학교에서는 최대한 피할 수 있음</p><p id="3d66e4e7-37d1-809b-9946-e57c7754f9a6" class="" dir="auto">2<br/>장점: 한눈에 일주일치 정보 확인 가능<br/>단점: 조금 난잡해지고 정보를 한 눈에 모두 알기 힘듦<br/>흥미로운 점:충분히 복잡하지 않게 인터페이스를 고칠 수 있을 것</p><p id="3d66e4e7-37d1-80d8-a30d-d5637cb70f71" class="" dir="auto">3<br/>장점:학교에서는 선호하는 음식들을 확인 하기 쉬움<br/>단점:싫어하는 음식도 한 번 에 알 수 있지만 영양분을 위해선 알아도 줘야 할 수 밖애 없을 수 도 있어 평판이 안좋아질 수 있음<br/>흥미로운 점:대결 형식으로 하면 학생들이 많은 관심을 갖고 투표 해 줄 수 있음<br/>—————- 장난으로 하는 친구들 때문에 순위가 혼동 될 수 있음<br/></p><p id="3d66e4e7-37d1-8090-84d2-c213f6a5bd47" class="" dir="auto">1번 기능<br/>학생들 개개인이나 부모님에게<br/>알레르기 종류를 입력할 수 있게 해주기<br/>알레르기가 있는 학생들이 더 쉽게 위험한 음식들을 피 할 수 있음<br/>+ 일반 학생들도 먹기 싫은 성분이나 식단 관리를 하기 좋음<br/>+ 알레르기가 있는 음식들은 빨간색X를 옆에 표시</p><p id="3d66e4e7-37d1-802b-84ed-d57b0c59cd3b" class="" dir="auto"><a href="https://jmc090724.github.io/qwer/">https://jmc090724.github.io/qwer/</a></p><p id="3d66e4e7-37d1-805f-afaf-e5458d5cc4cd" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-8043-9381-ebb19bfb4953" class="block-color-default_background" data-notion-highlight="default_background" dir="auto"><br/>CSS 레이아웃은 웹페이지의 요소를 원하는 위치와 크기로 배치하는 방법이다. display속성을 이용해 block, inline, inline-block 등의 형태로 요소를 배치할 수 있다. 또한 Flexbox를 사용하면 여러 요소를 가로 또는 세로로 편리하게 배치하고, justify-content를 통해 요소의 위치와 간격을 조절할 수 있다. 이러한 기능을 활용하면 홈페이지의 구조와 디자인을 효과적으로 구성할 수 있다.</p><p id="3d66e4e7-37d1-802e-aa04-f3b980a83926" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-8078-a441-fc6808a1ccdb" class="" dir="auto">Flexbox는 요소를 가로 또는 세로로 배치하는 CSS 레이아웃 방식으로, 아이템을 감싸는 <strong>부모 요소</strong>에 설정한다. flex-direction을 사용해 row는 가로, colum은 세로로 배치할 수 있으며, justify-content와 align-items를 통해 요소의 위치를 정렬할 수 있다. 또한 <code>gap</code>을 사용하면 카드와 같은 여러 요소 사이의 간격을 쉽게 조절할 수 있다. 배운 기능을 활용해 다양한 레이아웃과 프로필 카드를 직접 제작할 수 있다.</p><p id="3d66e4e7-37d1-809d-880d-c42a50ab9d7d" class="" dir="auto"><br/>반응형 웹은 <strong>하나의 HTML 구조를 유지하면서 화면의 너비에 따라 CSS 디자인을 변경하는 방식</strong>이다. <code>@media</code>와 <code>max-width</code> 등을 활용하면 PC에서는 가로로, 모바일에서는 세로로 요소를 배치하는 등 화면 크기에 맞게 디자인을 조절할 수 있다. 또한 화면 크기에 따라 제목의 글자 크기나 배경색 등을 다르게 설정할<br/><br/></p><p id="3d66e4e7-37d1-807f-a4d6-f82c952009a6" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-800e-b19a-df566451e82c" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-80cb-b5c5-ff97f0541bb4" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-8070-b681-c9fb373825f3" class="" dir="auto">
+</p><p id="3d66e4e7-37d1-80f2-bca4-c205364f0923" class="" dir="auto">
+</p><h1 id="3d66e4e7-37d1-80ff-940f-d02245945ce5" class="" dir="auto">느낀점</h1><p id="3d66e4e7-37d1-8067-b76f-c62006e37d07" class="" dir="auto">이번에 활동하면서 내 마음대로 되질 않아서 답답하기도 하고 짜증 나기도 했는데 해결 했을 때의 짜릿함과 쾌감이 너무 좋았고 막상 만들고 보니 뿌듯하기도 했다.</p><p id="3d66e4e7-37d1-804f-b322-d62d3c3f50b5" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
